@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Logi Gamepad Bridge — Test</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Logi Gamepad Bridge</h1>
+      <p class="subtitle">
+        Tests <code>GamepadHapticActuator</code> → HapticWebPlugin. Requires
+        <a href="https://haptics.jmw.nz/install" target="_blank" rel="noreferrer">HapticWeb</a>
+        + MX Master 4.
+      </p>
+    </header>
+
+    <section class="card" id="connection-card">
+      <h2>Connection</h2>
+      <div class="status-row">
+        <span id="status-badge" class="badge badge--idle">idle</span>
+        <span id="status-detail" class="muted">Click Connect to start.</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="btn-connect" class="primary">Connect</button>
+        <button type="button" id="btn-disconnect" disabled>Disconnect</button>
+      </div>
+      <label class="checkbox">
+        <input type="checkbox" id="patch-gamepads" checked />
+        Patch <code>navigator.getGamepads()</code>
+      </label>
+    </section>
+
+    <section class="card" id="gamepad-card">
+      <h2>Gamepad API</h2>
+      <pre id="gamepad-dump" class="dump">No gamepad yet.</pre>
+      <ul id="event-log" class="event-log"></ul>
+    </section>
+
+    <section class="card" id="haptics-card">
+      <h2>playEffect('dual-rumble')</h2>
+      <p class="mapped">
+        Mapped waveform: <strong id="mapped-waveform">—</strong>
+        <span class="muted">(index <span id="mapped-index">—</span>)</span>
+      </p>
+
+      <div class="sliders">
+        <label>
+          duration (ms)
+          <input type="range" id="duration" min="0" max="2000" step="50" value="400" />
+          <output id="duration-out">400</output>
+        </label>
+        <label>
+          strongMagnitude
+          <input type="range" id="strong" min="0" max="100" value="90" />
+          <output id="strong-out">0.90</output>
+        </label>
+        <label>
+          weakMagnitude
+          <input type="range" id="weak" min="0" max="100" value="50" />
+          <output id="weak-out">0.50</output>
+        </label>
+        <label>
+          startDelay (ms)
+          <input type="range" id="delay" min="0" max="1000" step="50" value="0" />
+          <output id="delay-out">0</output>
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-play" class="primary" disabled>playEffect</button>
+        <button type="button" id="btn-reset" disabled>reset()</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>pulse(value, duration)</h2>
+      <div class="sliders">
+        <label>
+          value
+          <input type="range" id="pulse-value" min="0" max="100" value="80" />
+          <output id="pulse-value-out">0.80</output>
+        </label>
+        <label>
+          duration (ms)
+          <input type="range" id="pulse-duration" min="50" max="2000" step="50" value="200" />
+          <output id="pulse-duration-out">200</output>
+        </label>
+      </div>
+      <button type="button" id="btn-pulse" class="primary" disabled>pulse</button>
+    </section>
+
+    <section class="card">
+      <h2>Direct waveform (WebSocket)</h2>
+      <p class="muted">Bypasses Gamepad API — sends raw index to HapticWeb.</p>
+      <div id="waveform-grid" class="waveform-grid"></div>
+    </section>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
