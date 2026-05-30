@@ -75,7 +75,7 @@ function refreshGamepadDump(): void {
       `  id: ${logi.id}`,
       `  index: ${logi.index}`,
       `  connected: ${logi.connected}`,
-      `  hapticActuators: ${logi.hapticActuators?.length ?? 0}`,
+      `  vibrationActuator: ${logi.vibrationActuator ? 'yes' : 'no'}`,
       '',
     );
   } else {

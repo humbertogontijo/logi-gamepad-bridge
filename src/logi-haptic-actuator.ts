@@ -7,9 +7,6 @@ const SUPPORTED_EFFECTS: GamepadHapticEffectType[] = ['dual-rumble'];
  * GamepadHapticActuator implementation backed by HapticWebPlugin waveforms.
  */
 export class LogiHapticActuator implements GamepadHapticActuator {
-  readonly type: GamepadHapticActuatorType = 'vibration';
-  readonly effects: readonly GamepadHapticEffectType[] = SUPPORTED_EFFECTS;
-
   private pendingDelay: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
@@ -22,11 +19,11 @@ export class LogiHapticActuator implements GamepadHapticActuator {
     type: GamepadHapticEffectType,
     params?: GamepadEffectParameters,
   ): Promise<GamepadHapticsResult> {
-    if (!this.effects.includes(type)) {
+    if (!SUPPORTED_EFFECTS.includes(type)) {
       return Promise.reject(new DOMException('Effect type not supported', 'NotSupportedError'));
     }
 
-    const rumble = (params ?? {}) as GamepadDualRumbleEffect;
+    const rumble = params ?? {};
     const startDelay = Math.max(0, rumble.startDelay ?? 0);
 
     return new Promise((resolve) => {

@@ -26,7 +26,7 @@ export class LogiGamepadBridge {
   private gamepad: Gamepad | null = null;
   private gamepadIndex = 0;
   private installedPatch = false;
-  private originalGetGamepads: (() => Gamepad[]) | null = null;
+  private originalGetGamepads: (() => (Gamepad | null)[]) | null = null;
   private readonly options: LogiGamepadBridgeOptions;
 
   constructor(options: LogiGamepadBridgeOptions = {}) {
@@ -64,7 +64,7 @@ export class LogiGamepadBridge {
     this.client.destroy();
   }
 
-  /** Synthetic Gamepad with `hapticActuators`, or null if not connected. */
+  /** Synthetic Gamepad with `vibrationActuator`, or null if not connected. */
   getGamepad(): Gamepad | null {
     return this.gamepad;
   }
@@ -92,14 +92,14 @@ export class LogiGamepadBridge {
       id: LOGI_GAMEPAD_ID,
       index,
       connected,
-      mapping: 'standard',
+      mapping: 'standard' as GamepadMappingType,
       axes: [] as number[],
       buttons: [] as GamepadButton[],
       timestamp: performance.now(),
-      hapticActuators: connected ? [this.actuator] : [],
+      vibrationActuator: this.actuator,
     };
 
-    return pad as Gamepad;
+    return pad as unknown as Gamepad;
   }
 
   private pickGamepadIndex(): number {
@@ -130,12 +130,9 @@ export class LogiGamepadBridge {
     const bridge = this;
 
     try {
-      navigator.getGamepads = function patchedGetGamepads(this: Navigator): Gamepad[] {
+      navigator.getGamepads = function patchedGetGamepads(this: Navigator): (Gamepad | null)[] {
         const pads = bridge.originalGetGamepads!();
-        const result: Gamepad[] = [];
-        for (let i = 0; i < pads.length; i++) {
-          result[i] = pads[i]!;
-        }
+        const result: (Gamepad | null)[] = [...pads];
         const logi = bridge.getGamepad();
         if (logi?.connected) {
           result[logi.index] = logi;

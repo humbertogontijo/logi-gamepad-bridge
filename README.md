@@ -34,7 +34,7 @@ const bridge = connectLogiGamepad({
 });
 
 window.addEventListener('gamepadconnected', (e) => {
-  const actuator = e.gamepad.hapticActuators?.[0];
+  const actuator = e.gamepad.vibrationActuator;
   if (!actuator) return;
 
   void actuator.playEffect('dual-rumble', {
